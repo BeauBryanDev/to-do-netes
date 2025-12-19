@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <h1>Your Notes</h1>
+    {% if notes %}
+        <ul>
+        {% for note in notes %}
+            <li>
+                <strong>ID:</strong> {{ note.note_id }} —
+                <h2>{{ note.title }}</h2>
+                <p>{{ note.content }}</p>
+                 <small><em>{{ note.created_at.strftime("%Y-%m-%d %H:%M:%S") if note.created_at else "No date" }}</em></small><br>
+                <a href="{{ url_for('edit_note', note_id=note.note_id) }}"><button style="background-color: blue;">Edit</button></a>
+                <form action="{{ url_for('delete_note_warning', note_id=note.note_id) }}" method="post" style="display:inline; ">
+                    <button style="background-color: red;" type="submit">Delete</button>
+                </form>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No notes available.</p>
+    {% endif %}
+    <a href="/create-note/"><button>Create a new Note</button></a>
+</body>
+</html>
