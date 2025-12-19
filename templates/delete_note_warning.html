@@ -12,7 +12,7 @@
         <h2>{{ note.title }}</h2>
         <p>{{ note.content }}</p>
         <small><em>{{ note.created_at.strftime("%Y-%m-%d %H:%M:%S") if note.created_at else "No date" }}</em></small><br>
-        <form action="{{ url_for('delete_note', note_id=note.note_id) }}" method="post" style="display:inline;">
+        <form action="{{ url_for('notes.delete_note', note_id=note.note_id) }}" method="post" style="display:inline;">
             <button style="background-color: red;" type="submit">Delete</button>
         </form>
         <form action="{{ url_for('home', note_id=note.note_id) }}" method="get"> <button type="submit">Regret</button> </form>
