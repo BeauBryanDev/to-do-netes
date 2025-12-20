@@ -1,4 +1,4 @@
-from flask import app, render_template, request, redirect, url_for ,Blueprint, jsonify
+from flask import app, flash, render_template, request, redirect, url_for ,Blueprint, jsonify
 from models.models import Note, db
 
 notes_bp = Blueprint('notes', __name__)
@@ -63,6 +63,7 @@ def create_note():
         db.session.add(new_note)
         db.session.commit()
         db.session.refresh(new_note)
+        flash('Note created successfully!', 'success')
         
         return redirect(url_for("notes.confirmation", note_id=new_note.note_id))
     

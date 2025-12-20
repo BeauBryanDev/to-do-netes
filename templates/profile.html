@@ -1,3 +1,9 @@
+{% extends "base_template.html" %}
+{% block content %}
+This is a simple note-taking application.
+{% endblock content %}
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +13,17 @@
 </head>
 <body>
     <h1>User Profile</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul>
+            {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
     <p>Username: {{ user.username }}</p>
     <p>Email: {{ user.email }}</p>
     <p>Phone Number: {{ user.phone_number }}</p>

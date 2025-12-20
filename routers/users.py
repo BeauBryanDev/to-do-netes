@@ -1,4 +1,4 @@
-from flask import app, render_template, request, redirect, url_for ,Blueprint, jsonify
+from flask import app, render_template, flash, request, redirect, url_for ,Blueprint, jsonify
 from models.models import User, db
 
 users_bp = Blueprint('users', __name__)
@@ -44,9 +44,15 @@ def login():
         user = User.query.filter_by(username=username).first()
         
         if user and user.password_hash == password:
-            return jsonify(message="Login successful", user_id=user.user_id), 200
+            #return jsonify(message="Login successful", user_id=user.user_id), 200
+            flash('Login successful!', 'success')
+            return redirect(url_for('users.profile', username=username))    
         else:
-            return jsonify(message="Invalid credentials"), 401
+            
+            flash('Login Failed, Invalid credentials, Please Try Again', 'error')
+            #return jsonify(message="Invalid credentials"), 401
+            return redirect(url_for('users.login'))
+        
     
     return render_template('login.html')
     

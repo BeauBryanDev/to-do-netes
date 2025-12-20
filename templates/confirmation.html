@@ -9,6 +9,15 @@
     <div>
         <h1>Note Saved Successfully!</h1>
         <p>Your note with ID : <strong>[ {{ note.note_id }} ] </strong> has been saved.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul>
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
     </div>
     <div>
         {% if note %}
