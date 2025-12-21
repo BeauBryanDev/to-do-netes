@@ -50,6 +50,10 @@ def confirmation():
     
     return render_template('confirmation.html', message=message)
 
+@notes_bp.route('/view-note/<int:note_id>')
+def view_note(note_id):
+    note = Note.query.get_or_404(note_id)
+    return render_template('view-note.html', note=note)
 
 @notes_bp.route('/create-note/', methods=['GET', 'POST'])
 def create_note():

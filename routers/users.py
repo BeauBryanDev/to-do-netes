@@ -31,7 +31,8 @@ def register():
         db.session.add(new_user)
         db.session.commit()
         db.session.refresh(new_user)    
-        return jsonify(message="User registered successfully", user_id=new_user.user_id), 201
+        #return jsonify(message="User registered successfully", user_id=new_user.user_id), 201
+        return redirect(url_for('users.login', role='user', name=username))
     
     return render_template('register.html')
 
@@ -55,4 +56,5 @@ def login():
         
     
     return render_template('login.html')
+    
     

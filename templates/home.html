@@ -1,30 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
-</head>
-<body>
-    <h1>Your Notes</h1>
-    {% if notes %}
-        <ul>
-        {% for note in notes %}
-            <li>
-                <strong>ID:</strong> {{ note.note_id }} —
-                <h2>{{ note.title }}</h2>
-                <p>{{ note.content }}</p>
-                 <small><em>{{ note.created_at.strftime("%Y-%m-%d %H:%M:%S") if note.created_at else "No date" }}</em></small><br>
-                <a href="{{ url_for('notes.edit_note', note_id=note.note_id) }}"><button style="background-color: blue;">Edit</button></a>
-                <form action="{{ url_for('notes.delete_note_warning', note_id=note.note_id) }}" method="post" style="display:inline; ">
-                    <button style="background-color: red;" type="submit">Delete</button>
-                </form>
-            </li>
-        {% endfor %}
-        </ul>
-    {% else %}
-        <p>No notes available.</p>
-    {% endif %}
-    <a href="{{ url_for('notes.create_note') }}"><button>Create a new Note</button></a>
-</body>
-</html>
+{% extends "base_template.html" %}
+
+{% block title %} Home - Notes App {% endblock %}
+
+{% block content %}
+
+<h1>Your Notes</h1>
+{% if notes %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for note in notes %}
+        <div class="bg-white shadow-lg rounded-lg p-5 border border-gray-200">
+            <strong>ID:</strong> {{ note.note_id }} —
+            <h2 class="bg-white shadow-lg rounded-lg p-5 text-lg font-bold">{{ note.title }}</h2>
+            <p class="text-gray-700 mb-4" >{{ note.content[:140] }}{%if note.content|length > 140 %}...{% endif %}</p>
+                <p class="text-sm text-gray-500 mb-3" ><small><em>{{ note.created_at.strftime("%Y-%m-%d %H:%M:%S") if note.created_at else "No date" }}</em></small></p><br>
+            <div class="flex justify-between">
+                <a href="{{ url_for('notes.view_note', note_id=note.note_id) }}" class="text-blue-500 hover:underline"><button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">View</button></a>
+                <a href="{{ url_for('notes.edit_note', note_id=note.note_id) }}" class="text-green-500 hover:underline"><button class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">Edit</button></a>
+                <a href="{{ url_for('notes.delete_note_warning', note_id=note.note_id) }}" class="text-red-500 hover:underline"><button class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600" type="submit">Delete</button></a>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <p>No notes available.</p>
+{% endif %}
+<a href="{{ url_for('notes.create_note') }}"><button>Create a new Note</button></a>
+
+{% endblock content %}

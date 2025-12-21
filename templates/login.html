@@ -1,30 +1,29 @@
+{% extends "base_template.html" %}
+{% block title %} Login - Notes App {% endblock %}
+{% block content %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login User</title>
-</head>
-<body>
-    <h1>Login</h1>
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            <ul>
-            {% for category, message in messages %}
-                <li class="{{ category }}">{{ message }}</li>
-            {% endfor %}
-            </ul>
-        {% endif %}
-    {% endwith %}
-    <form method="POST" action="{{ url_for('users.login') }}">
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required><br><br>
+<h1 class="text-2xl font-bold text-center my-8">Login</h1>
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <ul>
+        {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
 
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required><br><br>
+<div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md flex items-center justify-center flex-col">
 
-        <button type="submit">Login</button>
-    </form>
-</body>
-</html>
+    <form class="mt-4" method="POST" action="{{ url_for('users.login') }}">
+    <label class="block mb-2" for="username">Username:</label>
+    <input class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" type="text" id="username" name="username" required><br><br>
+
+    <label class="block mb-2" for="password">Password:</label>
+    <input class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" type="password" id="password" name="password" required><br><br>
+
+    <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 mx-auto" type="submit">Login</button>
+</div>
+
+</form>
+{% endblock %}

@@ -1,22 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete Note Warning</title>
-</head>
-<body>
-    <h1>Delete Note Warning</h1>
-    <p>Are you sure you want to delete the following note?</p>
-    <div>
-        <h2>{{ note.title }}</h2>
-        <p>{{ note.content }}</p>
-        <small><em>{{ note.created_at.strftime("%Y-%m-%d %H:%M:%S") if note.created_at else "No date" }}</em></small><br>
+{% extends "base_template.html" %}
+
+{% block title %} Delete Note Warning {% endblock %}
+{% block content %}
+
+<h1 class="p-4 bg-red-500 text-white">Delete Note </h1>
+<p class="p-4 text-gray-800">Are you sure you want to delete the following note?</p>
+<div>
+    <h2 class="p-4 bg-white border border-gray-300 font-bold">{{ note.title }}</h2>
+    <p class="bg-white p-4">{{ note.content }}</p>
+    <p class="p-4 bg-white"><small><em>{{ note.created_at.strftime("%Y-%m-%d %H:%M:%S") if note.created_at else "No date" }}</em></small></p><br>
+    <div class="flex gap-4">
         <form action="{{ url_for('notes.delete_note', note_id=note.note_id) }}" method="post" style="display:inline;">
             <button style="background-color: red;" type="submit">Delete</button>
         </form>
-        <form action="{{ url_for('home', note_id=note.note_id) }}" method="get"> <button type="submit">Regret</button> </form>
-        <a href="{{ url_for('home') }}"><button>Cancel</button></a>
+        <form action="{{ url_for('home', note_id=note.note_id) }}" method="get"> <button type="submit">Regret</button> 
+        </form>
+            <a href="{{ url_for('home') }}"><button>Cancel</button></a>
     </div>
-</body>
-</html>
+</div>
+{% endblock %}
