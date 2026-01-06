@@ -1,22 +1,30 @@
 {% extends "base_template.html" %}
+{% block title %} User Profile - Notes App {% endblock %}
 {% block content %}
 
-<h1>User Profile</h1>
+<div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md">
+    <h1 class="text-2xl font-bold mb-4">User Profile</h1>
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-        <ul>
-        {% for category, message in messages %}
-            <li class="{{ category }}">{{ message }}</li>
-        {% endfor %}
-        </ul>
-    {% endif %}
-{% endwith %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul>
+            {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
 
-<p>Username: {{ user.username }}</p>
-<p>Email: {{ user.email }}</p>
-<p>Phone Number: {{ user.phone_number }}</p>
-<p>Is Admin: {{ user.is_admin }}</p>
+    <p>Username: {{ user.username }}</p>
+    <p>Email: {{ user.email }}</p>
+    <p>Phone Number: {{ user.phone_number }}</p>
+    <p>Is Admin: {{ user.is_admin }}</p>
+
+</div>
+
+<div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md mt-6">
+    <a href="{{ url_for('users.logout') }}" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">Logout</a>
+</div>
 
 {% endblock content %}
 

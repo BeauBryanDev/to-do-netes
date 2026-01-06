@@ -25,5 +25,8 @@
     <p>No notes available.</p>
 {% endif %}
 <a href="{{ url_for('notes.create_note') }}"><button>Create a new Note</button></a>
+<div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md mt-6">
+    <a href="{{ url_for('users.logout') }}" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">Logout</a>
+</div>
 
 {% endblock content %}

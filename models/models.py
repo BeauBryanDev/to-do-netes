@@ -3,7 +3,7 @@ from datetime import datetime
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 from config import Config
-
+from flask_login import UserMixin  
 
 db =  SQLAlchemy () 
 
@@ -21,7 +21,7 @@ class Note( db.Model )  :
     
     
 
-class User( db.Model ):
+class User( UserMixin, db.Model ):
     __tablename__ = "users"
     
     user_id = db.Column( db.Integer, primary_key = True)
@@ -34,3 +34,6 @@ class User( db.Model ):
     
     def __repr__(self):
         return f"<User {self.user_id}: { self.username }>"
+    
+    def get_id(self):
+        return str(self.user_id)

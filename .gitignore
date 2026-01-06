@@ -1,7 +1,8 @@
 # Ignore the venv directory
 
 notes/
-
+edit_statements.py
+docs.txt
 # Ignore Python cache files
 __pycache__/
 *.pyc
@@ -32,4 +33,4 @@ Thumbs.db
 htmlcov/
 .coverage
 .coverage.*
-.cache
+.cachemyNotes.txt

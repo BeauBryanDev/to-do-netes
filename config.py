@@ -24,3 +24,13 @@ class Config :
     STATIC_FOLDER = 'static'
     TEMPLATES_FOLDER = 'templates'
     LOGGING_LEVEL = 'DEBUG'  # Set logging level        
+    
+    
+class TestConfig : 
+    
+    SQLALCHEMY_DATABASE_URI = "sqlite:///testnote.db"
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SECRET_KEY = "no_a_real_secret_just_4_test"
+    TESTING = True 
+    
+    

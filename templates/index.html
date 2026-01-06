@@ -1,0 +1,17 @@
+{% extends "base_template.html" %}
+{% block title %} HomePage - Notes App {% endblock %}
+{% block content %}
+
+<div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md">
+
+    <h1 class="text-2xl font-bold mb-4">Welcome to the Home Page</h1>
+    <p class="mb-2">This is a simple note-taking application.</p>
+    <p class="mb-4">Please log in to access your notes and create new notes.</p> 
+    <a class="text-blue-500 hover:underline" href="{{ url_for('users.user_login') }}">Login Here</a>
+
+</div>
+<div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md mt-6">
+    <a href="{{ url_for('users.logout') }}" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">Logout</a>
+</div>
+
+{% endblock %}

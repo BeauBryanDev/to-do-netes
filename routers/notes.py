@@ -63,6 +63,17 @@ def create_note():
         content = request.form.get('content', 'No content')
         # Here you would typically save the note to a database
         
+        if  not len( title.strip() ) > 10:
+            
+            flash( "Note Title must be over 10 chars", "error")
+            return render_template('create-note.html')
+        
+        if not len(  content.strip() )  >= 200 :
+            
+            flash( "Note Content must be over 200 chars", "error")
+            return render_template('create-note.html')
+            
+        
         new_note = Note(title=title, content=content)
         db.session.add(new_note)
         db.session.commit()
@@ -80,7 +91,7 @@ def edit_note(note_id):
     note = Note.query.get_or_404(note_id)
     if request.method == 'POST':
         title = request.form.get('title', 'Untitled')
-        content = request.form.get('content', 'No content')
+        content = request.form.get('content', 'No content') 
         note.title = title
         note.content = content
         db.session.commit()
